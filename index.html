@@ -1,9 +1,12 @@
+---
+---
 <!doctype html>
 <html lang="ko">
 <head><meta charset="utf-8"><title>진서버 패치</title></head>
 <body>
 <h1>진서버 패치 파일</h1>
-<p><a href="update-48.kpatch">update-48.kpatch</a></p>
-<p><a href="update-48-full.kpack">update-48-full.kpack</a></p>
+{% for f in site.static_files %}{% if f.extname == ".kpatch" or f.extname == ".kpack" %}
+<p><a href="{{ f.path | relative_url }}">{{ f.name }}</a></p>
+{% endif %}{% endfor %}
 </body>
 </html>
